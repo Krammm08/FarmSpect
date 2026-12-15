@@ -14,7 +14,7 @@ public class Crop
     public string NameTl { get; set; } = string.Empty;
 
     [Required, StringLength(50)]
-    public string Category { get; set; } = string.Empty; // Highland Vegetable, Lowland Vegetable, Grain, Root Crop
+    public string Category { get; set; } = string.Empty; 
 
     // Sanity range used before a region has at least 3 verified price logs
     [Range(0.01, 100000)]

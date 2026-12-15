@@ -1,31 +1,98 @@
-html {
-  font-size: 14px;
-}
-
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
+:root {
+    --fs-primary: #1b6b3a;
+    --fs-primary-dark: #14532d;
+    --fs-bg: #f6f8f7;
+    --fs-card: #ffffff;
 }
 
 body {
-  margin-bottom: 60px;
+    background-color: var(--fs-bg);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    padding-bottom: calc(72px + env(safe-area-inset-bottom));
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+/* Keeps the app looking like a clean phone/tablet shell even on desktop */
+.fs-app-width {
+    max-width: 720px;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+.fs-topbar {
+    background-color: var(--fs-primary);
+    color: #fff;
+    padding-top: env(safe-area-inset-top);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.fs-brand {
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.15rem;
+}
+
+.fs-auth-nav {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.75rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.fs-auth-link {
+    color: #fff;
+    font-size: 0.875rem;
+    text-decoration: none;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+}
+
+.fs-auth-link:hover {
+    color: #dcfce7;
+}
+
+.fs-bottom-nav {
+    background: #ffffff;
+    border-top: 1px solid #e2e8f0;
+    padding-bottom: env(safe-area-inset-bottom);
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.06);
+}
+
+.fs-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 0.72rem;
+    color: #64748b;
+    text-decoration: none;
+    padding: 4px 10px;
+}
+
+.fs-nav-item i {
+    font-size: 1.25rem;
+    line-height: 1.2;
+}
+
+.fs-nav-item.active,
+.fs-nav-item:hover {
+    color: var(--fs-primary);
+    font-weight: 600;
+}
+
+/* Override Bootstrap primary button to FarmSpect green */
+.btn-primary {
+    background-color: var(--fs-primary);
+    border-color: var(--fs-primary);
+}
+
+.btn-primary:hover {
+    background-color: var(--fs-primary-dark);
+    border-color: var(--fs-primary-dark);
+}
+
+/* Prevents iPhone Safari from auto-zooming when tapping text inputs */
+input, select, textarea {
+    font-size: 16px !important;
 }
