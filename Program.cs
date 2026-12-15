@@ -19,6 +19,8 @@ builder.Services.AddDefaultIdentity<ApplicationUser>(options =>
 .AddEntityFrameworkStores<ApplicationDbContext>();
 builder.Services.AddControllersWithViews();
 
+builder.Services.AddScoped<FarmSpect.Services.PriceLogService>();
+
 var app = builder.Build();
 
 using (var scope = app.Services.CreateScope())
