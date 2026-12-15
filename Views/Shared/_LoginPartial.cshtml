@@ -2,6 +2,7 @@
 @using FarmSpect.Models
 @inject SignInManager<ApplicationUser> SignInManager
 @inject UserManager<ApplicationUser> UserManager
+@inject FarmSpect.Services.LocalizationService Loc
 
 <ul class="fs-auth-nav">
     @if (SignInManager.IsSignedIn(User))
@@ -14,17 +15,17 @@
         <li>
             <form class="m-0" asp-area="Identity" asp-page="/Account/Logout"
                   asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
-                <button type="submit" class="fs-auth-link">Logout</button>
+                <button type="submit" class="fs-auth-link">@Loc.T("Nav_Logout")</button>
             </form>
         </li>
     }
     else
     {
         <li>
-            <a class="fs-auth-link" asp-area="Identity" asp-page="/Account/Register">Register</a>
+            <a class="fs-auth-link" asp-area="Identity" asp-page="/Account/Register">@Loc.T("Nav_Register")</a>
         </li>
         <li>
-            <a class="fs-auth-link" asp-area="Identity" asp-page="/Account/Login">Login</a>
+            <a class="fs-auth-link" asp-area="Identity" asp-page="/Account/Login">@Loc.T("Nav_Login")</a>
         </li>
     }
 </ul>
