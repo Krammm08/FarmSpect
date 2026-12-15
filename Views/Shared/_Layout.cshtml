@@ -2,47 +2,77 @@
 <html lang="en">
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#1b6b3a" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <title>@ViewData["Title"] - FarmSpect</title>
-    <script type="importmap"></script>
+    <link rel="manifest" href="~/manifest.json" />
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/FarmSpect.styles.css" asp-append-version="true" />
 </head>
 <body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">FarmSpect</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                        </li>
-                    </ul>
-                    <partial name="_LoginPartial" />
-                </div>
-            </div>
-        </nav>
-    </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    </div>
+    <!-- Top App Bar -->
+    <header class="fs-topbar sticky-top">
+        <div class="container fs-app-width d-flex align-items-center justify-content-between py-2">
+            <a class="fs-brand text-decoration-none d-flex align-items-center gap-2" asp-controller="Home" asp-action="Index">
+                <i class="bi bi-sprout fs-4"></i>
+                <span>FarmSpect</span>
+            </a>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - FarmSpect - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            <div class="d-flex align-items-center gap-2">
+                <!-- Placeholder toggle — we'll wire EN/Tagalog localization in Milestone 1 -->
+                <button type="button" class="btn btn-sm btn-outline-light rounded-pill px-2 py-1" id="langToggleBtn" title="Switch Language">
+                    EN / TL
+                </button>
+                <partial name="_LoginPartial" />
+            </div>
         </div>
-    </footer>
+    </header>
+
+    <!-- Main Mobile-First Content Area -->
+    <main role="main" class="container fs-app-width py-3 fs-main-content">
+        @RenderBody()
+    </main>
+
+    <!-- Bottom Mobile Navigation Bar -->
+    <nav class="fs-bottom-nav fixed-bottom">
+        <div class="container fs-app-width d-flex justify-content-around py-1">
+            <a class="fs-nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "Home" ? "active" : "")"
+               asp-controller="Home" asp-action="Index">
+                <i class="bi bi-bar-chart-line"></i>
+                <span>Analytics</span>
+            </a>
+
+            <a class="fs-nav-item" href="#" onclick="alert('Marketplace coming in Milestone 3!'); return false;">
+                <i class="bi bi-bag"></i>
+                <span>Shop</span>
+            </a>
+
+            @if (User.IsInRole("Producer"))
+            {
+                <a class="fs-nav-item" href="#" onclick="alert('Price Logging coming in Milestone 2!'); return false;">
+                    <i class="bi bi-plus-circle"></i>
+                    <span>Log Price</span>
+                </a>
+            }
+
+            @if (User.IsInRole("Admin"))
+            {
+                <a class="fs-nav-item" href="#" onclick="alert('Admin Panel coming in Milestone 4!'); return false;">
+                    <i class="bi bi-shield-check"></i>
+                    <span>Admin</span>
+                </a>
+            }
+
+            <a class="fs-nav-item" asp-area="Identity" asp-page="@(User.Identity?.IsAuthenticated == true ? "/Account/Manage/Index" : "/Account/Login")">
+                <i class="bi bi-person"></i>
+                <span>@(User.Identity?.IsAuthenticated == true ? "Account" : "Login")</span>
+            </a>
+        </div>
+    </nav>
+
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
