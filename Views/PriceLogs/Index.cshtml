@@ -1,0 +1,11 @@
+﻿@model FarmSpect.ViewModels.PriceBoardViewModel
+
+<h1>Farmgate Prices (@Model.Language)</h1>
+
+@foreach (var item in Model.Logs)
+{
+    <div>
+        <h3>@item.CropNameEn (@item.CropNameTl)</h3>
+        <p>₱@item.PricePerKg - @item.City, @item.Region</p>
+    </div>
+}

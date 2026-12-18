@@ -22,6 +22,8 @@ builder.Services.AddControllersWithViews();
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<LocalizationService>();
 
+builder.Services.AddScoped<FarmSpect.Services.PriceLogService>();
+
 var app = builder.Build();
 
 using (var scope = app.Services.CreateScope())
